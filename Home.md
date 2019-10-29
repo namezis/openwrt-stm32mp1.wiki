@@ -40,7 +40,7 @@ The sample config is locate in [config_stm32mp1_dk2](https://github.com/namezis/
 
 This will allow to complete building the host tools and the toolchain.
 
-Before we can start building target items we have to fix several other items...
+Before we can start building target items we have to fix several other dependencies...
 
 
 
