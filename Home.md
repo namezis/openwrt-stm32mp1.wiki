@@ -31,6 +31,10 @@ This process unfortunately is connected with Linux kernel, as this process build
 Modified Linux kernel for STM32MP1 is kindly maintained by ST under [STM32MP1 Linux Kernel v4.19](https://github.com/STMicroelectronics/linux). We just have to tell OpenWRT where to find it. This if done via CONFIG_KERNEL_GIT_CLONE_URI configuration item. We tell what tag to use, it will be v4.19-stm32mp-r2. OpenWRT will download this repository and place tar in dl directory for faster rebuilds.
 
 In my build I have introduces CONFIG_KERNEL_GIT_REF_DESC configuration item, which is not compulsory. It allows to rename the directory, and everything that descends from it, to be named as I wish in this case: 4.19.49-stm32mp-r2.
+<br/><br/>
+`CONFIG_KERNEL_GIT_CLONE_URI="git@github.com:STMicroelectronics/linux.git"`<br/>
+`CONFIG_KERNEL_GIT_REF="v4.19-stm32mp-r2"`<br/>
+`CONFIG_KERNEL_GIT_REF_DESC="4.19.49-stm32mp-r2"`<br/>
 
  
 
