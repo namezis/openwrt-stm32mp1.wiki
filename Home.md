@@ -38,7 +38,9 @@ In my build I have introduces CONFIG_KERNEL_GIT_REF_DESC configuration item, whi
 
 The sample config is locate in [config_stm32mp1_dk2](https://github.com/namezis/openwrt-stm32mp/blob/master/config_stm32mp1_dk2). 
 
+This will allow to complete building the host tools and the toolchain.
 
+Before we can start building target items we have to fix several other items...
 
 
 
