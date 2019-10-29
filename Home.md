@@ -1,5 +1,9 @@
 # openwrt-stm32mp wiki
 
+{% block extrahead %}
+<meta name="google-site-verification" content="googleef88df151387c3ed.html">
+{% endblock %}
+
 This repository demonstrates how to setup OpenWRT on STM32MP1 DK2 board.
 
 I would like to thank Thomas Petazzoni who implemented 
