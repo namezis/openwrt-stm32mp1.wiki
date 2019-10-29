@@ -36,7 +36,7 @@ In my build I have introduces CONFIG_KERNEL_GIT_REF_DESC configuration item, whi
 `CONFIG_KERNEL_GIT_REF="v4.19-stm32mp-r2"`<br/>
 `CONFIG_KERNEL_GIT_REF_DESC="4.19.49-stm32mp-r2"`<br/>
 
- 
+The sample config is locate in [config_stm32mp1_dk2](https://github.com/namezis/openwrt-stm32mp/blob/master/config_stm32mp1_dk2). 
 
 
 
