@@ -17,5 +17,13 @@ Normally, the target system is of different architecture to the hosting environm
 
 Some would use ready to download toolchain like [GNU Embedded Toolchain for Arm](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads), other would build their own with [crosstool-NG](https://crosstool-ng.github.io/docs/introduction/). I have used OpenWRT to build for me the toolchain, glibc, and all required tools.
 
+To start with I just create new target in my OpenWRT snapshot, I will call this directory [stm32mp1](https://github.com/namezis/openwrt-stm32mp/tree/master/target/linux/stm32mp1). This directory may contain all device variation that can be produced using this MCU. The Makefile in this directory contains the recipe for building toolchain.
+
+CPU_TYPE:=cortex-a7
+CPU_SUBTYPE:=neon-vfpv4
+
+This information is taken from ST document titled [stm32mp157c.pdf](https://www.st.com/resource/en/datasheet/stm32mp157c.pdf). Once OpenWRT has this information it can start processing the toolchain.
+
+
 
 
