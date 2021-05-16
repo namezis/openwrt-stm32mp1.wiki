@@ -75,11 +75,19 @@ This will allow to complete building the host tools and the toolchain.
 
 One can start the build definition preparation by invoking:
 
+```
 $ ./fixup.sh
+```
 
 Select your configuration with SPACE and press ENTER. The build definition will be prepared for you.
 After that one can invoke the build.
 
+Once finished an SD card image will be created in binary target output. For example in: ./bin/targets/stm32mp1/generic
+
+Then one can flash the sdcard with:
+```
+sudo dd if=./sdcard.bin of=/dev/sda bs=8M conv=fdatasync status=progress
+```
 
 
 
