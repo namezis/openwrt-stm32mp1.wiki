@@ -75,7 +75,7 @@ This will allow to complete building the host tools and the toolchain.
 
 One can start the build definition preparation by invoking:
 
-$ fixup.sh
+$ ./fixup.sh
 
 Select your configuration with SPACE and press ENTER. The build definition will be prepared for you.
 After that one can invoke the build.
