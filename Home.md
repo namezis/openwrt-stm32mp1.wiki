@@ -23,25 +23,49 @@ To start with I just create new target in my OpenWRT snapshot, I will call this 
 `CPU_TYPE:=cortex-a7`<br/>
 `CPU_SUBTYPE:=neon-vfpv4`
 
-This information is taken from ST document titled [stm32mp157c.pdf](https://www.st.com/resource/en/datasheet/stm32mp157c.pdf). Once OpenWRT has this information it can start processing the toolchain.
+This information is taken from ST document titled [stm32mp157c.pdf](https://www.st.com/resource/en/datasheet/stm32mp157c.pdf). Once OpenWRT has this information it can start downloading and building the toolchain.
 
-This process unfortunately is connected with Linux kernel, as this process build the required libraries. It requires the Linux kernel ARM architecture headers. So we have to jump now to kernel download section.
+This process unfortunately is connected with Linux kernel ARM architecture headers, as it requires kernel headers.
 
 # Linux kernel
 
-Modified Linux kernel for STM32MP1 is kindly maintained by ST under [STM32MP1 Linux Kernel v4.19](https://github.com/STMicroelectronics/linux). We just have to tell OpenWRT where to find it. This if done via CONFIG_KERNEL_GIT_CLONE_URI configuration item. We tell what tag to use, it will be v4.19-stm32mp-r2. OpenWRT will download this repository and place tar in dl directory for faster rebuilds.
+Modified Linux kernel for STM32MP1 is kindly maintained by ST under [STM32MP1 Linux Kernel v5.4](https://github.com/STMicroelectronics/linux). We just have to tell OpenWRT where to find it. This if done via CONFIG_KERNEL_GIT_CLONE_URI configuration item. We tell what branch name to use, and OpenWRT will download this repository and place tar in dl directory for faster rebuilds.
 
-In my build I have introduces CONFIG_KERNEL_GIT_REF_DESC configuration item, which is not compulsory. It allows to rename the directory, and everything that descends from it, to be named as I wish in this case: 4.19.49-stm32mp-r2.
+In my build I have introduces CONFIG_KERNEL_GIT_REF_DESC configuration item, which is not compulsory. It allows to rename the directory, and everything that descends from it, to be named as I wish.
+
+For: 4.19-stm32mp-r2
 <br/><br/>
 `CONFIG_KERNEL_GIT_CLONE_URI="git@github.com:STMicroelectronics/linux.git"`<br/>
 `CONFIG_KERNEL_GIT_REF="v4.19-stm32mp-r2"`<br/>
 `CONFIG_KERNEL_GIT_REF_DESC="4.19.49-stm32mp-r2"`<br/>
 
-The sample config is locate in [config_stm32mp1_dk2](https://github.com/namezis/openwrt-stm32mp/blob/master/config_stm32mp1_dk2). 
+For: v5.4-stm32mp
+<br/><br/>
+`CONFIG_KERNEL_GIT_CLONE_URI="https://github.com/namezis/linux-stm32mp.git"`<br/>
+`CONFIG_KERNEL_GIT_REF="st-v5.4-stm32mp-r1"`<br/>
+`CONFIG_KERNEL_GIT_REF_DESC="5.4.56-stm32mp"`<br/>
+
+---
+**NOTE**
+
+ I have squashed the changes for kernel 5.4.56, and I placed the result in my repository.
+ The build system is modified to faster retrieve the single branch.
+
+---
+
+# OpenWRT configuration
+
+The sample OpenWRT config is located in config_stm32mp1_dk2. 
 
 This will allow to complete building the host tools and the toolchain.
 
-Before we can start building target items we have to fix several other dependencies...
+One can start the build definition preparation by invoking:
+
+$ fixup.sh
+
+Select your configuration with SPACE and press ENTER. The build definition will be prepared for you.
+After that one can invoke the build.
+
 
 
 
