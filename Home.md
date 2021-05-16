@@ -53,6 +53,20 @@ For: v5.4-stm32mp
 
 ---
 
+# ARM Trusted Firmware for STM32MP1
+
+Some notes about TF-A:
+
+Initially the STM32MP1 was widly booted by using U-boot-SPL (Secondary Program Loader).
+
+In [STM32MP15 ecosystem release note - v2.0.0](https://wiki.st.com/stm32mpu/wiki/STM32MP15_ecosystem_release_note_-_v2.0.0) it has been announced that U-BOOT-SPL is no longer supported and the preferred way to boot is TF-A as FSBL. This is TF-A version 2.2.
+
+Moreover, in [STM32MP15 ecosystem release note - v3.0.0](https://wiki.st.com/stm32mpu/wiki/STM32MP15_ecosystem_release_note) it has been announced that TF-A BL2 requires stm32 headers for the ROM Code authentication and other bootloader binaries are embedded in the FIP (Firmware Image Package)[https://wiki.st.com/stm32mpu/wiki/TF-A_overview#FIP] container.
+
+This means that the STM32MP1 now requires to build the TF-A and its FIP image. Appropriate build steps have been provided.
+
+For more technical information please read [ST TF-A repository](https://github.com/STMicroelectronics/arm-trusted-firmware) and in it diff between branch v2.4-stm32mp and v2.2-stm32mp, path arm-trusted-firmware/docs/plat/stm32mp1.rst
+
 # OpenWRT configuration
 
 The sample OpenWRT config is located in config_stm32mp1_dk2. 
